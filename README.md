@@ -17,7 +17,7 @@ Implement this classic method myself on public monkey motor-cortex (M1) data (Fl
 1. **Find events**: target onset and movement onset/end from hand velocity.
 2. **Find each neuron's preferred direction**: fit a cosine curve to the mean firing rate per direction.
 3. **Decode with the population vector**: well-tuned neurons vote along their preferred direction; the sum estimates the movement direction.
-4. **Validate fairly**: decode only held-out trials with cross-validation, and compare with shuffled direction labels.
+4. **Cross-validate**: decode only trials not used for fitting, and compare with randomly shuffled direction labels.
 5. **Look over time**: slide a short window to see when the population vector starts pointing toward the target.
 
 ## 4. Results
@@ -30,9 +30,15 @@ Implement this classic method myself on public monkey motor-cortex (M1) data (Fl
 - Their votes alone recovered the movement direction on unseen trials far better than chance.
 - The population began pointing toward the upcoming direction **about 0.1 s before the hand moved**.
 
+![Population vector over time](outputs/time_resolved/pv_time_resolved.gif)
+
+*Population vectors computed in a window sliding around movement onset. The arrows grow toward the target before the hand starts to move.*
+
 ## 5. Discussion
 
-Reproducing the core result of a 40-year-old study with public data and my own code made it concrete that **information is shared across a population of neurons**, not held by a single cell. That direction information appears before movement shows the activity reflects planning, not just a response. Next, I would like to try the optimal linear estimator and latent-state decoding on the same data.
+Reproducing the core result of a 40-year-old study with public data and my own code made it concrete that **information is shared across a population of neurons**, not held by a single cell. That direction information appears before movement shows the activity reflects planning, not just a response.
+
+There were clear limits. Few tuned neurons preferred 225°–315°, so the vectors for the 270° and 315° targets leaned toward their neighbors. This taught me that the population vector **relies on preferred directions being spread evenly**, and led me to the optimal linear estimator (Salinas & Abbott, 1994), which corrects for it. I also used a single session, so I have not yet checked whether the result holds across sessions. Next, I would like to try the optimal linear estimator and latent-state decoding.
 
 <details>
 <summary>How to run</summary>
@@ -53,5 +59,6 @@ Figures are written to `outputs/`.
 
 - Georgopoulos et al. (1982). *J. Neurosci.*, 2(11), 1527–1537. · Georgopoulos et al. (1986). *Science*, 233, 1416–1419.
 - Flint et al. (2012). *J. Neural Eng.*, 9(4), 046006. · Walker & Kording (2013). *PLoS ONE*, 8(11), e78747.
+- Salinas & Abbott (1994). *J. Comput. Neurosci.*, 1(1–2), 89–107.
 
 Junho Heo, Brain–AI Interface Lab, Baekseok University
