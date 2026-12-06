@@ -1,4 +1,6 @@
-# Reading reach direction from a population vector
+# Population-vector decoding
+
+**Population-vector decoding of reach direction in M1**
 
 **English** · [한국어](README.ko.md)
 

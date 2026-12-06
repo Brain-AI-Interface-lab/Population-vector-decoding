@@ -1,4 +1,6 @@
-# 집단 벡터로 팔 뻗는 방향 읽어 내기
+# Population-vector decoding
+
+**M1 뉴런의 집단 벡터를 이용한 팔 뻗기 방향 디코딩**
 
 [English](README.md) · **한국어**
 
