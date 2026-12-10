@@ -63,4 +63,4 @@ julia --project=. scripts/03_time_resolved_pv.jl
 - Flint et al. (2012). *J. Neural Eng.*, 9(4), 046006. · Walker & Kording (2013). *PLoS ONE*, 8(11), e78747.
 - Salinas & Abbott (1994). *J. Comput. Neurosci.*, 1(1–2), 89–107.
 
-허준호, Brain–AI Interface Lab, 백석대학교
+허준호, 백석대학교

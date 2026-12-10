@@ -63,4 +63,4 @@ Figures are written to `outputs/`.
 - Flint et al. (2012). *J. Neural Eng.*, 9(4), 046006. · Walker & Kording (2013). *PLoS ONE*, 8(11), e78747.
 - Salinas & Abbott (1994). *J. Comput. Neurosci.*, 1(1–2), 89–107.
 
-Junho Heo, Brain–AI Interface Lab, Baekseok University
+Junho Heo, Baekseok University
